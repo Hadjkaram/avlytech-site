@@ -253,13 +253,13 @@ export default function Home() {
               <div className="absolute inset-0 rounded-full bg-[#f8c6a6] pointer-events-none" />
 
               {/* Cutout Character: bottom clipped cleanly to the peach circle, head pops outside the top */}
-              <div className="relative z-10 w-full h-[116%] rounded-b-full overflow-hidden flex items-end justify-center pointer-events-none">
+              <div className="relative z-10 w-full h-[114%] rounded-b-full overflow-hidden flex items-end justify-center pointer-events-none">
                 <Image
                   src="/about-person.png"
                   alt="Accompagnement technologique AVLYTECH"
-                  width={688}
-                  height={1078}
-                  className="h-full w-auto object-contain object-bottom drop-shadow-[0_10px_18px_rgba(37,32,77,0.18)]"
+                  width={685}
+                  height={621}
+                  className="w-[112%] max-w-none h-auto object-contain object-bottom drop-shadow-[0_10px_18px_rgba(37,32,77,0.18)]"
                 />
               </div>
             </div>
@@ -333,19 +333,20 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 -mb-64 md:-mb-72 relative z-10">
-            {/* Card 1 : Editorial Office Photo Card */}
+            {/* Card 1 : Cutout Services Visual (no background) */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5 }}
-              className="relative rounded-2xl overflow-hidden shadow-xl min-h-[280px] md:min-h-[300px]"
+              className="relative rounded-2xl overflow-hidden min-h-[280px] md:min-h-[300px] flex items-end justify-center"
             >
               <Image
-                src="/services-office.jpg"
+                src="/services-person.png"
                 alt="Équipe conseil et stratégie AVLYTECH"
-                fill
-                className="object-cover"
+                width={1024}
+                height={682}
+                className="w-full h-full object-contain object-bottom drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)]"
               />
             </motion.div>
 
