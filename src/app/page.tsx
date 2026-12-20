@@ -46,6 +46,8 @@ const flagshipPillars = [
     summary:
       'Audits de sécurité, durcissement applicatif, protection des infrastructures et des données critiques.',
     detail: 'Audit · Infrastructures · Données',
+    accent: '#4ec1cf',
+    bg: 'bg-[#0c242c] hover:bg-[#10303a]',
     href: '#domaines',
   },
   {
@@ -54,6 +56,8 @@ const flagshipPillars = [
     summary:
       'Machine Learning, Deep Learning, LLM, RAG, agents autonomes, orchestration multi-agents et assistants vocaux 24h/24.',
     detail: 'ML · RAG · Agents IA · Voix',
+    accent: '#e67e22',
+    bg: 'bg-[#0f2930] hover:bg-[#14353e]',
     href: '#domaines',
   },
   {
@@ -62,6 +66,8 @@ const flagshipPillars = [
     summary:
       'Sites web, applications mobiles, plateformes métiers, APIs, transformation digitale et formation IA en entreprise.',
     detail: 'Web & Apps · API · Stratégie · Formation',
+    accent: '#25a87a',
+    bg: 'bg-[#0d2b28] hover:bg-[#123834]',
     href: '#domaines',
   },
 ]
@@ -121,6 +127,7 @@ const interventionDomains = [
   {
     number: '01',
     title: 'Cybersécurité',
+    accent: '#148596',
     description:
       'Sécuriser les infrastructures, les applications et les données grâce à des audits, des analyses de vulnérabilités et des stratégies de protection adaptées aux enjeux des organisations.',
     services: [
@@ -133,6 +140,7 @@ const interventionDomains = [
   {
     number: '02',
     title: 'Intelligence artificielle',
+    accent: '#e67e22',
     description:
       "Concevoir des modèles intelligents capables d'analyser, de prédire, de reconnaître et d'automatiser des tâches complexes à partir des données.",
     services: [
@@ -146,6 +154,7 @@ const interventionDomains = [
   {
     number: '03',
     title: 'IA générative',
+    accent: '#1e8e68',
     description:
       "Développer des solutions basées sur les grands modèles de langage, la recherche augmentée (RAG) et les modèles multimodaux pour exploiter efficacement les connaissances de l'entreprise.",
     services: [
@@ -159,6 +168,7 @@ const interventionDomains = [
   {
     number: '04',
     title: 'IA agentique & orchestration',
+    accent: '#e67e22',
     description:
       "Concevoir des agents autonomes capables de raisonner, d'utiliser des outils, de collaborer et d'exécuter des processus métier avec une supervision adaptée.",
     services: [
@@ -172,6 +182,7 @@ const interventionDomains = [
   {
     number: '05',
     title: 'IA conversationnelle & vocale',
+    accent: '#148596',
     description:
       'Déployer des assistants téléphoniques intelligents capables de répondre aux appels, qualifier les demandes, orienter les interlocuteurs, gérer les rendez-vous et automatiser les interactions avec les clients, 24h/24.',
     services: [
@@ -187,6 +198,7 @@ const interventionDomains = [
   {
     number: '06',
     title: 'Développement digital',
+    accent: '#1e8e68',
     description:
       'Concevoir et développer des sites web, applications mobiles, plateformes métiers et systèmes interconnectés répondant aux besoins opérationnels des entreprises.',
     services: [
@@ -200,6 +212,7 @@ const interventionDomains = [
   {
     number: '07',
     title: 'Conseil & formation',
+    accent: '#0c242c',
     description:
       'Accompagner les organisations dans leur transformation numérique, la définition de leur stratégie IA et la montée en compétences de leurs équipes.',
     services: [
@@ -214,14 +227,17 @@ const interventionDomains = [
 const aboutCommitments = [
   {
     title: 'Sécurité intégrée',
+    accent: '#148596',
     desc: 'Protection des infrastructures, des applications et des données dès la conception.',
   },
   {
     title: 'IA orientée résultats',
+    accent: '#e67e22',
     desc: 'Modèles, RAG, agents autonomes et assistants vocaux pensés pour un impact mesurable.',
   },
   {
     title: 'Accompagnement global',
+    accent: '#1e8e68',
     desc: 'Un partenaire unique du conseil stratégique jusqu’au déploiement et à la formation.',
   },
 ]
@@ -260,15 +276,14 @@ export default function Home() {
       : methodologySteps[0].angle + 360
 
   return (
-    <main className="min-h-screen bg-white text-[#111216] font-sans selection:bg-[#e11d38] selection:text-white overflow-x-hidden">
+    <main className="min-h-screen bg-white text-[#0c242c] font-sans selection:bg-[#e67e22] selection:text-white overflow-x-hidden">
       <Navbar />
 
-      {/* HERO SECTION (Dark Matte Obsidian + Interactive 3-Slide Editorial Bar — matching Screenshot 9) */}
+      {/* HERO SECTION (Deep Dark Turquoise-Teal + Orange & Green Accents) */}
       <section
         id="accueil"
-        className="relative pt-36 md:pt-44 pb-16 md:pb-20 px-6 bg-[#0d0e11] text-white min-h-[82vh] flex flex-col justify-between border-b border-white/10"
+        className="relative pt-36 md:pt-44 pb-16 md:pb-20 px-6 bg-[#0c242c] text-white min-h-[82vh] flex flex-col justify-between border-b border-white/10"
       >
-        {/* Subtle vertical architectural guide lines */}
         <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center py-8 md:py-14">
           <AnimatePresence mode="wait">
             <motion.div
@@ -280,8 +295,8 @@ export default function Home() {
               className="max-w-4xl space-y-8"
             >
               <div className="flex items-center gap-3">
-                <span className="w-6 h-[2px] bg-[#e11d38]" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a8d96]">
+                <span className="w-6 h-[2px] bg-[#e67e22]" />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6dc4cf]">
                   {currentSlide.eyebrow}
                 </p>
               </div>
@@ -289,13 +304,13 @@ export default function Home() {
               <h1 className="text-4xl sm:text-6xl md:text-7xl font-title font-extrabold tracking-[-0.03em] leading-[1.03]">
                 {currentSlide.line1} <br />
                 {currentSlide.line2} <br />
-                <span className="text-[#e11d38]">{currentSlide.highlight}</span>
+                <span className="text-[#e67e22]">{currentSlide.highlight}</span>
               </h1>
 
               <div className="pt-2">
                 <a
                   href={currentSlide.ctaHref}
-                  className="inline-block bg-[#e11d38] hover:bg-white hover:text-[#0d0e11] text-white px-7 py-3.5 text-xs font-semibold tracking-wide transition-colors"
+                  className="inline-block bg-[#e67e22] hover:bg-[#1e8e68] text-white px-7 py-3.5 text-xs font-semibold tracking-wide transition-colors"
                 >
                   {currentSlide.ctaLabel} →
                 </a>
@@ -307,7 +322,7 @@ export default function Home() {
         {/* Bottom Interactive Slide Progress Strip (01 / 03) */}
         <div className="max-w-7xl mx-auto w-full pt-10 border-t border-white/10">
           <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
-            <div className="text-xs font-mono tracking-widest text-[#8a8d96] shrink-0">
+            <div className="text-xs font-mono tracking-widest text-[#7faab3] shrink-0">
               <span className="text-white font-semibold">{currentSlide.id}</span> / 03
             </div>
 
@@ -324,13 +339,13 @@ export default function Home() {
                     <div className="h-[2px] w-full bg-white/15 overflow-hidden">
                       <div
                         className={`h-full transition-all duration-500 ${
-                          isActive ? 'w-full bg-[#e11d38]' : 'w-0 bg-white/50 group-hover:w-1/2'
+                          isActive ? 'w-full bg-[#e67e22]' : 'w-0 bg-[#25a87a] group-hover:w-1/2'
                         }`}
                       />
                     </div>
                     <p
                       className={`text-xs font-medium transition-colors ${
-                        isActive ? 'text-white' : 'text-[#6b6e78] group-hover:text-white/80'
+                        isActive ? 'text-white' : 'text-[#7faab3] group-hover:text-white'
                       }`}
                     >
                       {slide.tabLabel}
@@ -343,29 +358,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NOS EXPERTISES — Architectural White Section (matching Screenshots 7 & 8) */}
+      {/* NOS EXPERTISES — Pure White Section */}
       <section id="expertises" className="py-24 md:py-32 px-6 bg-white">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-[2px] bg-[#e11d38]" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+                <span className="w-6 h-[2px] bg-[#e67e22]" />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#148596]">
                   Nos expertises
                 </p>
               </div>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-title font-extrabold tracking-[-0.03em] leading-[1.03] text-[#111216]">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-title font-extrabold tracking-[-0.03em] leading-[1.03] text-[#0c242c]">
                 Une approche intégrée de la transformation.
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pb-2 space-y-3 lg:text-right">
-              <p className="text-base text-[#565963]">
+              <p className="text-base text-[#3e5c63]">
                 Sept expertises, un seul système de performance.
               </p>
               <a
                 href="#domaines"
-                className="inline-block text-sm font-semibold text-[#111216] hover:text-[#e11d38] transition-colors"
+                className="inline-block text-sm font-semibold text-[#148596] hover:text-[#e67e22] transition-colors"
               >
                 Voir l&apos;approche complète →
               </a>
@@ -381,22 +396,26 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="group bg-[#111216] hover:bg-[#181920] text-white p-8 md:p-10 min-h-[340px] flex flex-col justify-between border border-black/10 transition-colors"
+                className={`group ${pillar.bg} text-white p-8 md:p-10 min-h-[340px] flex flex-col justify-between border-t-4 transition-colors`}
+                style={{ borderTopColor: pillar.accent }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#e11d38]">
+                  <span
+                    className="text-xs font-mono font-bold"
+                    style={{ color: pillar.accent }}
+                  >
                     {pillar.number}
                   </span>
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#8a8d96]">
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#9cc2c9]">
                     {pillar.detail}
                   </span>
                 </div>
 
                 <div className="space-y-4">
-                  <h3 className="font-title font-bold text-2xl sm:text-3xl tracking-tight text-white group-hover:text-[#e11d38] transition-colors">
+                  <h3 className="font-title font-bold text-2xl sm:text-3xl tracking-tight text-white group-hover:text-[#e67e22] transition-colors">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-[#a6a9b2] leading-relaxed font-light">
+                  <p className="text-sm text-[#c6dfe4] leading-relaxed font-light">
                     {pillar.summary}
                   </p>
                   <p className="text-xs font-semibold text-white pt-2">
@@ -409,79 +428,76 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NOTRE MÉTHODOLOGIE — Avlytech System™ (matching Screenshot 1) */}
-      <section id="methodologie" className="py-24 md:py-32 px-6 bg-[#0d0e11] text-white">
+      {/* NOTRE MÉTHODOLOGIE — Avlytech System™ (Deep Turquoise-Teal) */}
+      <section id="methodologie" className="py-24 md:py-32 px-6 bg-[#0c242c] text-white">
         <div className="max-w-7xl mx-auto space-y-20">
-          {/* Split Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-[2px] bg-[#e11d38]" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a8d96]">
+                <span className="w-6 h-[2px] bg-[#e67e22]" />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6dc4cf]">
                   Notre méthodologie
                 </p>
               </div>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-title font-extrabold tracking-[-0.03em] leading-[1.03]">
                 Avlytech System™ <br />
-                <span className="text-[#e11d38]">
+                <span className="text-[#e67e22]">
                   De la stratégie à la performance.
                 </span>
               </h2>
             </div>
 
             <div className="lg:col-span-5 space-y-6 lg:pt-6">
-              <p className="text-base text-[#a6a9b2] leading-relaxed font-light">
+              <p className="text-base text-[#c6dfe4] leading-relaxed font-light">
                 Six étapes, un cycle continu. Chaque mission part d&apos;un diagnostic et se
                 termine par une mesure — puis le système recommence, plus vite.
               </p>
               <a
                 href="#contact"
-                className="inline-block border border-white/25 hover:border-[#e11d38] hover:bg-[#e11d38] text-white px-6 py-3.5 text-xs font-semibold tracking-wide transition-colors"
+                className="inline-block border border-[#4ec1cf]/45 hover:border-[#e67e22] hover:bg-[#e67e22] text-white px-6 py-3.5 text-xs font-semibold tracking-wide transition-colors"
               >
                 Demander un diagnostic →
               </a>
             </div>
           </div>
 
-          {/* Interactive 6-Step Circular Diagram + Numbered List */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             {/* Left Circular Orbit Diagram */}
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative w-full max-w-[440px] aspect-square">
                 <svg viewBox="0 0 420 420" className="w-full h-full overflow-visible">
-                  {/* Outer thin guide circle */}
+                  {/* Outer thin turquoise guide circle */}
                   <circle
                     cx="210"
                     cy="210"
                     r="160"
                     fill="none"
-                    stroke="rgba(255,255,255,0.12)"
+                    stroke="rgba(78, 193, 207, 0.28)"
                     strokeWidth="1"
                   />
-                  {/* Inner dashed circle */}
+                  {/* Inner dashed green circle */}
                   <circle
                     cx="210"
                     cy="210"
                     r="96"
                     fill="none"
-                    stroke="rgba(255,255,255,0.12)"
+                    stroke="rgba(37, 168, 122, 0.35)"
                     strokeWidth="1"
                     strokeDasharray="3 5"
                   />
-                  {/* Active crimson arc from current node to next node */}
+                  {/* Active orange arc */}
                   <path
                     d={describeArc(210, 210, 160, currentStep.angle, nextStepAngle)}
                     fill="none"
-                    stroke="#e11d38"
-                    strokeWidth="2"
+                    stroke="#e67e22"
+                    strokeWidth="2.5"
                   />
 
-                  {/* Center active label */}
                   <text
                     x="210"
                     y="202"
                     textAnchor="middle"
-                    fill="#e11d38"
+                    fill="#e67e22"
                     fontSize="12"
                     fontFamily="monospace"
                     fontWeight="700"
@@ -500,7 +516,6 @@ export default function Home() {
                     {currentStep.name}
                   </text>
 
-                  {/* 6 Orbit Nodes */}
                   {methodologySteps.map((step, index) => {
                     const nodePos = polarToCartesian(210, 210, 160, step.angle)
                     const labelPos = polarToCartesian(210, 210, 195, step.angle)
@@ -516,15 +531,15 @@ export default function Home() {
                           cx={nodePos.x}
                           cy={nodePos.y}
                           r="22"
-                          fill={isSelected ? '#e11d38' : '#14151a'}
-                          stroke={isSelected ? '#e11d38' : 'rgba(255,255,255,0.22)'}
+                          fill={isSelected ? '#e67e22' : '#11303a'}
+                          stroke={isSelected ? '#e67e22' : 'rgba(78, 193, 207, 0.4)'}
                           strokeWidth="1.5"
                         />
                         <text
                           x={nodePos.x}
                           y={nodePos.y + 4}
                           textAnchor="middle"
-                          fill={isSelected ? '#ffffff' : '#c8cad0'}
+                          fill="#ffffff"
                           fontSize="11"
                           fontFamily="monospace"
                           fontWeight="700"
@@ -535,7 +550,7 @@ export default function Home() {
                           x={labelPos.x}
                           y={labelPos.y + 3}
                           textAnchor="middle"
-                          fill={isSelected ? '#ffffff' : '#6b6e78'}
+                          fill={isSelected ? '#ffffff' : '#7faab3'}
                           fontSize="10"
                           fontWeight="600"
                           letterSpacing="1.6"
@@ -563,7 +578,7 @@ export default function Home() {
                   >
                     <span
                       className={`text-xs font-mono font-bold pt-1.5 transition-colors ${
-                        isSelected ? 'text-[#e11d38]' : 'text-[#565963]'
+                        isSelected ? 'text-[#e67e22]' : 'text-[#5b8c96]'
                       }`}
                     >
                       {step.number}
@@ -571,13 +586,13 @@ export default function Home() {
                     <div className="space-y-2 flex-1">
                       <h3
                         className={`font-title font-bold text-2xl tracking-tight transition-colors ${
-                          isSelected ? 'text-white' : 'text-[#6b6e78] hover:text-white/80'
+                          isSelected ? 'text-white' : 'text-[#7faab3] hover:text-white'
                         }`}
                       >
                         {step.name}
                       </h3>
                       {isSelected && (
-                        <p className="text-sm text-[#a6a9b2] leading-relaxed font-light">
+                        <p className="text-sm text-[#c6dfe4] leading-relaxed font-light">
                           {step.description}
                         </p>
                       )}
@@ -590,49 +605,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DOMAINES D'INTERVENTION — Structured 7-Category Editorial Section */}
-      <section id="domaines" className="py-24 md:py-32 px-6 bg-[#f7f6f3]">
+      {/* DOMAINES D'INTERVENTION — Soft White-Turquoise Editorial List */}
+      <section id="domaines" className="py-24 md:py-32 px-6 bg-[#f2f8f8]">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-[2px] bg-[#e11d38]" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+                <span className="w-6 h-[2px] bg-[#e67e22]" />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#148596]">
                   Domaines d&apos;intervention
                 </p>
               </div>
-              <h2 className="text-4xl sm:text-5xl font-title font-extrabold tracking-[-0.03em] leading-[1.04] text-[#111216]">
+              <h2 className="text-4xl sm:text-5xl font-title font-extrabold tracking-[-0.03em] leading-[1.04] text-[#0c242c]">
                 Une maîtrise complète sur toute votre chaîne de valeur numérique.
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:text-right">
-              <p className="text-base text-[#565963]">
+              <p className="text-base text-[#3e5c63]">
                 Du conseil stratégique au déploiement en production, sept pôles complémentaires.
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-black/12 border-y border-black/12">
+          <div className="divide-y divide-[#0c242c]/12 border-y border-[#0c242c]/12">
             {interventionDomains.map((domain) => (
               <div
                 key={domain.number}
                 className="py-9 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
               >
                 <div className="lg:col-span-4 flex items-baseline gap-4">
-                  <span className="text-xs font-mono font-bold text-[#e11d38]">
+                  <span
+                    className="text-xs font-mono font-bold"
+                    style={{ color: domain.accent }}
+                  >
                     {domain.number}
                   </span>
-                  <h3 className="font-title font-bold text-2xl tracking-tight text-[#111216]">
+                  <h3 className="font-title font-bold text-2xl tracking-tight text-[#0c242c]">
                     {domain.title}
                   </h3>
                 </div>
 
                 <div className="lg:col-span-8 space-y-4">
-                  <p className="text-[#111216] text-base leading-relaxed">
+                  <p className="text-[#0c242c] text-base leading-relaxed">
                     {domain.description}
                   </p>
-                  <p className="text-sm text-[#565963] leading-relaxed">
+                  <p className="text-sm text-[#3e5c63] leading-relaxed">
                     {domain.services.join('  /  ')}
                   </p>
                 </div>
@@ -642,25 +660,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* À PROPOS — Crisp White Consulting Positioning */}
+      {/* À PROPOS — Pure White */}
       <section id="apropos" className="py-24 md:py-32 px-6 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-[2px] bg-[#e11d38]" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+              <span className="w-6 h-[2px] bg-[#1e8e68]" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#148596]">
                 À propos d&apos;Avlytech
               </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-extrabold tracking-[-0.03em] leading-[1.05] text-[#111216]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-extrabold tracking-[-0.03em] leading-[1.05] text-[#0c242c]">
               Des bases solides pour votre sécurité, votre IA et vos produits numériques.
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-5 text-base md:text-lg text-[#565963] leading-relaxed">
+            <div className="space-y-5 text-base md:text-lg text-[#3e5c63] leading-relaxed">
               <p>
-                Chez <strong className="text-[#111216] font-semibold">AVLYTECH</strong>, nous
+                Chez <strong className="text-[#0c242c] font-semibold">AVLYTECH</strong>, nous
                 sommes convaincus que la performance durable repose sur des fondations
                 technologiques irréprochables. Basée à Paris, notre équipe réunit cybersécurité,
                 intelligence artificielle et ingénierie digitale sous un même toit.
@@ -671,11 +689,15 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 border-t border-black/10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 border-t border-[#0c242c]/10">
               {aboutCommitments.map((item) => (
-                <div key={item.title} className="space-y-2">
-                  <p className="font-title font-bold text-base text-[#111216]">{item.title}</p>
-                  <p className="text-sm text-[#565963] leading-relaxed">{item.desc}</p>
+                <div
+                  key={item.title}
+                  className="space-y-2 pt-3 border-t-2"
+                  style={{ borderTopColor: item.accent }}
+                >
+                  <p className="font-title font-bold text-base text-[#0c242c]">{item.title}</p>
+                  <p className="text-sm text-[#3e5c63] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -683,24 +705,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROCHAINE ÉTAPE — Bold Dark CTA Section (matching Screenshot 3) */}
-      <section className="py-24 md:py-32 px-6 bg-[#0d0e11] text-white">
+      {/* PROCHAINE ÉTAPE — Deep Turquoise-Teal CTA Band */}
+      <section className="py-24 md:py-32 px-6 bg-[#0c242c] text-white">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="space-y-5 max-w-4xl">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-[2px] bg-[#e11d38]" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a8d96]">
+              <span className="w-6 h-[2px] bg-[#e67e22]" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6dc4cf]">
                 Prochaine étape
               </p>
             </div>
             <h2 className="text-4xl sm:text-6xl md:text-7xl font-title font-extrabold tracking-[-0.03em] leading-[1.02]">
               Votre prochaine phase de croissance <br />
-              <span className="text-[#e11d38]">commence maintenant.</span>
+              <span className="text-[#e67e22]">commence maintenant.</span>
             </h2>
           </div>
 
           <div className="pt-10 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <p className="text-base text-[#a6a9b2] leading-relaxed font-light max-w-xl">
+            <p className="text-base text-[#c6dfe4] leading-relaxed font-light max-w-xl">
               Parlons de vos ambitions, de vos défis et des opportunités que la cybersécurité,
               l&apos;IA, l&apos;automatisation et le digital peuvent créer pour votre entreprise.
             </p>
@@ -708,13 +730,13 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <a
                 href="#contact"
-                className="bg-[#e11d38] hover:bg-white hover:text-[#0d0e11] text-white px-7 py-4 text-xs font-semibold tracking-wide transition-colors"
+                className="bg-[#e67e22] hover:bg-white hover:text-[#0c242c] text-white px-7 py-4 text-xs font-semibold tracking-wide transition-colors"
               >
                 Parler à un consultant →
               </a>
               <a
                 href="#contact"
-                className="border border-white/25 hover:border-white text-white px-7 py-4 text-xs font-semibold tracking-wide transition-colors"
+                className="border border-[#25a87a] hover:bg-[#1e8e68] text-white px-7 py-4 text-xs font-semibold tracking-wide transition-colors"
               >
                 Demander un diagnostic →
               </a>
