@@ -3,19 +3,21 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
-import CybersecuritySection from '@/components/CybersecuritySection'
-import AiSection from '@/components/AiSection'
-import DevelopmentSection from '@/components/DevelopmentSection'
-import ConsultingSection from '@/components/ConsultingSection'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import {
-  ArrowRight,
-  ArrowUpRight,
+  ArrowRightCircle,
   ShieldCheck,
-  Brain,
+  TrendingUp,
+  Lightbulb,
+  GraduationCap,
+  Bot,
   Code2,
   Compass,
+  Layers,
+  PenTool,
+  Share2,
+  MessageSquare,
 } from 'lucide-react'
 
 const trustLogos = [
@@ -24,244 +26,426 @@ const trustLogos = [
   { src: '/MSI.png', alt: "Ministère de la Sécurité et de l'Intérieur" },
 ]
 
-const pillarCards = [
+const serviceCards = [
   {
-    number: '01',
     icon: ShieldCheck,
-    title: 'Cybersécurité',
-    summary:
-      'Protégez votre réputation, sécurisez vos données critiques et transformez la sécurité en argument commercial.',
-    href: '#cybersecurite',
-    accent: 'from-[#1a5b6e] to-[#2d8299]',
+    title: 'Cybersécurité & Protection',
+    description:
+      'Faites de la sécurité votre meilleur argument commercial. Audits offensifs, tests d’intrusion, Zero-Trust et conformité (RGPD, ISO 27001, NIS2) pour protéger vos données et votre chiffre d’affaires.',
   },
   {
-    number: '02',
-    icon: Brain,
-    title: 'Intelligence Artificielle',
-    summary:
-      'Formation des équipes, création d’agents IA autonomes et conception de systèmes IA souverains en entreprise.',
-    href: '#ia',
-    accent: 'from-[#4a148c] to-[#7b2cbf]',
+    icon: GraduationCap,
+    title: 'Formation & Acculturation IA',
+    description:
+      'Transformez vos dirigeants et équipes en utilisateurs augmentés. Ateliers pratiques par métier, prompt engineering et gouvernance IA pour des gains de productivité mesurables.',
   },
   {
-    number: '03',
+    icon: Bot,
+    title: 'Agents IA & IA en Entreprise',
+    description:
+      'Création d’agents IA autonomes connectés à vos outils (CRM, ERP, support) et conception de votre propre IA d’entreprise privée et souveraine (RAG sécurisé sur vos données internes).',
+  },
+  {
     icon: Code2,
-    title: 'Sites & Applications',
-    summary:
-      'Plateformes web ultra-rapides, applications mobiles iOS/Android et outils métiers conçus pour la performance.',
-    href: '#developpement',
-    accent: 'from-[#e67e22] to-[#f39c12]',
+    title: 'Développement Sites & Apps',
+    description:
+      'Sites web ultra-rapides, plateformes SaaS et applications mobiles iOS & Android sur mesure, conçus pour la performance, l’ergonomie, la conversion et la sécurité native.',
   },
   {
-    number: '04',
     icon: Compass,
-    title: 'Consultance 360°',
-    summary:
-      'Direction CTO/CISO externalisée, audits stratégiques et accompagnement global sur toute votre feuille de route.',
-    href: '#consultance',
-    accent: 'from-[#0f172a] to-[#1a5b6e]',
+    title: 'Consultance & Pilotage 360°',
+    description:
+      'Direction CTO & CISO externalisée, audits stratégiques, feuille de route cybersécurité & IA et accompagnement global pour sécuriser chaque investissement technologique.',
+  },
+]
+
+const processSteps = [
+  {
+    icon: Layers,
+    title: 'Audit & Découverte',
+    description:
+      'Nous analysons vos objectifs business, vos vulnérabilités cyber et vos opportunités IA à plus fort retour sur investissement.',
+    bg: 'bg-[#fde2cf]',
+  },
+  {
+    icon: PenTool,
+    title: 'Stratégie & Conception',
+    description:
+      'Nous définissons l’architecture sécurisée, les flux et la feuille de route en privilégiant la clarté et la facilité d’adoption.',
+    bg: 'bg-[#ece9fe]',
+  },
+  {
+    icon: Share2,
+    title: 'Construire & Déployer',
+    description:
+      'Nous développons vos sites, applications, agents IA et dispositifs de sécurité selon des normes modernes et durables.',
+    bg: 'bg-[#ece9fe]',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Formation & Assistance',
+    description:
+      'Nous formons vos équipes, surveillons vos systèmes et faisons évoluer vos solutions à mesure que votre entreprise grandit.',
+    bg: 'bg-[#fde2cf]',
   },
 ]
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-[#0a0f14] font-sans selection:bg-[#1a5b6e] selection:text-white overflow-x-hidden">
+    <main className="min-h-screen bg-white text-[#0b0e1a] font-sans selection:bg-[#2f80ed] selection:text-white overflow-x-hidden">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative pt-36 md:pt-44 pb-24 md:pb-32 px-6 bg-[#070b10] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid-dark pointer-events-none" />
-        <div className="absolute top-12 -left-24 w-[480px] h-[480px] bg-[#1a5b6e]/25 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute top-32 right-0 w-[440px] h-[440px] bg-[#e67e22]/15 blur-[140px] rounded-full pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-[#4a148c]/20 blur-[140px] rounded-full pointer-events-none" />
+      {/* HERO SECTION (Screenshot 1) */}
+      <section
+        id="accueil"
+        className="relative pt-32 md:pt-40 pb-20 md:pb-28 px-6 bg-gradient-to-br from-[#f6f8ff] via-[#fafbff] to-[#eef2ff] overflow-hidden"
+      >
+        {/* Soft ambient pastel blobs */}
+        <div className="absolute top-10 left-1/4 w-96 h-96 bg-[#dcd6ff]/35 blur-[110px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#d8ecff]/45 blur-[110px] rounded-full pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto">
+        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75 }}
-            className="max-w-5xl space-y-8"
+            transition={{ duration: 0.65 }}
+            className="lg:col-span-6 space-y-7"
           >
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 text-xs font-semibold tracking-[0.2em] uppercase text-gray-300">
-              <span className="w-2 h-2 rounded-full bg-[#e67e22]" />
-              Paris • Cybersécurité • Intelligence Artificielle • Ingénierie Digitale
-            </div>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#d8ecff] text-[#2f80ed] text-[11px] font-bold uppercase tracking-[0.14em]">
+              Bienvenue chez Avlytech
+            </span>
 
-            <h1 className="text-5xl sm:text-6xl md:text-8xl font-title font-black leading-[0.95] tracking-tight">
-              Sécurisez aujourd’hui.{' '}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#5bc0de] via-[#e67e22] to-[#c084fc]">
-                Accélérez par l’IA.
-              </span>{' '}
-              Dominez demain.
+            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-title font-bold leading-[1.08] tracking-tight text-[#0b0e1a]">
+              Cybersécurité, IA & Digital. Accélérez votre croissance numérique.
             </h1>
 
-            <p className="max-w-2xl text-lg md:text-2xl text-gray-300 font-light leading-relaxed">
-              <strong className="text-white font-semibold">AVLYTECH</strong> accompagne les
-              entreprises et institutions sur leurs enjeux technologiques critiques : cybersécurité
-              de pointe, écosystèmes d’Intelligence Artificielle, développement de sites &
-              applications, et consultance stratégique de bout en bout.
+            <p className="text-[#4a5065] text-base md:text-lg leading-relaxed max-w-xl">
+              AVLYTECH est votre partenaire technologique de référence : nous protégeons vos
+              actifs critiques par la cybersécurité, déployons l’Intelligence Artificielle au cœur
+              de votre entreprise (formation, agents autonomes, IA privée) et concevons des sites
+              et applications performants, appuyés par notre consultance 360°.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <div className="pt-2">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-3 bg-[#e67e22] hover:bg-white hover:text-[#070b10] text-white transition-all px-8 py-4 rounded-full font-title font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e67e22]/20"
+                className="inline-flex items-center gap-3 bg-[#2d265a] hover:bg-[#2f80ed] text-white px-7 py-3.5 rounded-full font-title font-semibold text-sm transition-all shadow-lg shadow-[#2d265a]/15"
               >
-                Démarrer un échange stratégique
-                <ArrowUpRight size={18} />
-              </a>
-              <a
-                href="#expertises"
-                className="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all px-8 py-4 rounded-full font-title font-bold text-sm uppercase tracking-wider"
-              >
-                Explorer nos expertises
-                <ArrowRight size={17} />
+                <span>Commencer</span>
+                <ArrowRightCircle size={18} strokeWidth={1.8} />
               </a>
             </div>
           </motion.div>
 
-          {/* 4-Pillar Overview Cards */}
-          <div
-            id="expertises"
-            className="mt-20 md:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 scroll-mt-28"
+          {/* Right Concentric Circle Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="lg:col-span-6 flex justify-center lg:justify-end"
           >
-            {pillarCards.map((card, index) => {
-              const Icon = card.icon
-              return (
-                <motion.a
-                  key={card.title}
-                  href={card.href}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.15 + index * 0.08 }}
-                  className="group relative rounded-3xl p-6 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between gap-6"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div
-                        className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${card.accent} flex items-center justify-center text-white shadow-md`}
-                      >
-                        <Icon size={20} />
-                      </div>
-                      <span className="font-title font-black text-xs tracking-[0.2em] text-white/30">
-                        {card.number}
-                      </span>
-                    </div>
-                    <h2 className="font-title font-bold text-xl text-white">{card.title}</h2>
-                    <p className="text-sm text-gray-400 font-light leading-relaxed">
-                      {card.summary}
+            <div className="relative w-[300px] h-[300px] sm:w-[410px] sm:h-[410px] md:w-[450px] md:h-[450px] rounded-full border border-dashed border-[#2d265a]/35 p-5 sm:p-7 flex items-center justify-center">
+              <div className="w-full h-full rounded-full bg-[#3f3870] p-6 sm:p-8 flex items-center justify-center shadow-2xl shadow-[#25204d]/15">
+                <div className="relative w-full h-full rounded-full bg-[#5b5390] overflow-hidden">
+                  <Image
+                    src="/hero-portrait.jpg"
+                    alt="AVLYTECH Innovation & Expertise Digitale"
+                    fill
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FLOATING "POURQUOI NOUS CHOISIR" BAR (Screenshot 2) */}
+      <section className="relative px-6 bg-gradient-to-b from-[#f1f4ff] from-50% to-white to-50% py-8 md:py-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-[#25204d] text-white rounded-[2rem] shadow-2xl shadow-[#25204d]/15 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-stretch">
+            {/* Column 1 */}
+            <div className="p-8 md:p-9 lg:border-r lg:border-white/10 flex flex-col justify-center space-y-4">
+              <h2 className="font-title font-bold text-2xl leading-snug">
+                Pourquoi nous choisir
+              </h2>
+              <p className="text-sm text-gray-300/90 leading-relaxed font-light">
+                Nous combinons cybersécurité stratégique, Intelligence Artificielle pragmatique et
+                ingénierie web & mobile pour bâtir des solutions fiables, sécurisées et rentables.
+              </p>
+            </div>
+
+            {/* Column 2 */}
+            <div className="p-8 md:p-9 flex flex-col justify-center space-y-4">
+              <ShieldCheck size={34} strokeWidth={1.5} className="text-white" />
+              <h3 className="font-title font-bold text-xl leading-snug">
+                Sécurité & Sérénité
+              </h3>
+              <p className="text-sm text-gray-300/90 leading-relaxed font-light">
+                Une faille peut stopper votre activité. Nous protégeons votre capital numérique et
+                faisons de votre sécurité un véritable accélérateur de confiance commerciale.
+              </p>
+            </div>
+
+            {/* Column 3 — Elevated Royal Blue Card */}
+            <div className="bg-[#2f80ed] text-white rounded-2xl p-8 md:p-9 lg:-my-7 shadow-2xl shadow-[#2f80ed]/35 flex flex-col justify-center space-y-4 relative z-10">
+              <TrendingUp size={34} strokeWidth={1.8} className="text-white" />
+              <h3 className="font-title font-bold text-xl leading-snug">
+                Conçu pour une croissance à long terme
+              </h3>
+              <p className="text-sm text-white/90 leading-relaxed font-light">
+                Formation IA, agents autonomes, IA privée en entreprise et apps évolutives : nos
+                solutions s’adaptent à votre croissance et démultiplient votre productivité.
+              </p>
+            </div>
+
+            {/* Column 4 */}
+            <div className="p-8 md:p-9 flex flex-col justify-center space-y-4">
+              <Lightbulb size={34} strokeWidth={1.5} className="text-white" />
+              <h3 className="font-title font-bold text-xl leading-snug">
+                Meilleure stratégie
+              </h3>
+              <p className="text-sm text-gray-300/90 leading-relaxed font-light">
+                Notre consultance 360° aligne dès le premier jour vos priorités commerciales,
+                votre sécurité informatique, votre feuille de route IA et vos produits digitaux.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* "À PROPOS DE NOUS" SECTION (Screenshot 3) */}
+      <section id="apropos" className="py-24 md:py-32 px-6 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          {/* Left Soft Peach Circle with AVLYTECH Founders */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-6 flex flex-col items-center"
+          >
+            <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full bg-[#f8c6a6] flex items-center justify-center p-6">
+              <div className="grid grid-cols-2 gap-4 w-full items-end">
+                <div className="bg-white rounded-2xl p-2 shadow-xl -translate-y-3">
+                  <div className="aspect-[3/4] relative rounded-xl overflow-hidden">
+                    <Image
+                      src="/DAVIDABLE.jpeg"
+                      alt="David ABLE - CEO & Stratégie"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="pt-2.5 pb-1 px-1 text-center">
+                    <p className="font-title font-bold text-xs sm:text-sm text-[#0b0e1a] leading-tight">
+                      David ABLE
+                    </p>
+                    <p className="text-[10px] font-semibold text-[#2f80ed] uppercase tracking-wider mt-0.5">
+                      CEO & Stratégie
                     </p>
                   </div>
+                </div>
 
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#e67e22] group-hover:translate-x-1 transition-transform">
-                    Découvrir
-                    <ArrowRight size={14} />
-                  </span>
-                </motion.a>
+                <div className="bg-white rounded-2xl p-2 shadow-xl translate-y-4">
+                  <div className="aspect-[3/4] relative rounded-xl overflow-hidden">
+                    <Image
+                      src="/IbKARAMOKO.jpg"
+                      alt="Ibrahim KARAMOKO - CTO & Innovation"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="pt-2.5 pb-1 px-1 text-center">
+                    <p className="font-title font-bold text-xs sm:text-sm text-[#0b0e1a] leading-tight">
+                      Ibrahim KARAMOKO
+                    </p>
+                    <p className="text-[10px] font-semibold text-[#25204d] uppercase tracking-wider mt-0.5">
+                      CTO & Innovation
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#d8ecff] text-[#2f80ed] text-[11px] font-bold uppercase tracking-[0.14em]">
+              À propos de nous
+            </span>
+
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold tracking-tight leading-[1.1] text-[#0b0e1a]">
+              Des bases solides pour votre sécurité, votre IA et vos produits numériques
+            </h2>
+
+            <p className="text-[#4a5065] text-base md:text-lg leading-relaxed">
+              Chez <strong className="text-[#0b0e1a] font-semibold">AVLYTECH</strong>, nous sommes
+              convaincus que la performance durable repose sur des fondations technologiques
+              irréprochables. Portée par une direction bicéphale alliant stratégie CEO et
+              innovation CTO à Paris, notre équipe conjugue cybersécurité de haut niveau,
+              Intelligence Artificielle sur mesure et développement web & mobile.
+            </p>
+
+            <p className="text-[#4a5065] text-base md:text-lg leading-relaxed">
+              Nous évitons de compliquer les choses. Nous privilégions la clarté, la sécurité
+              mesurable, l’adoption rapide par vos équipes et la valeur à long terme.
+            </p>
+
+            {/* Remaining Institutional / Partner Logos (NO CI Identité) */}
+            <div className="pt-4 border-t border-gray-100">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-gray-400 font-bold mb-4">
+                Ils font confiance à notre exigence
+              </p>
+              <div className="flex flex-wrap items-center gap-8">
+                {trustLogos.map((logo) => (
+                  <Image
+                    key={logo.alt}
+                    src={logo.src}
+                    alt={logo.alt}
+                    width={110}
+                    height={44}
+                    className="h-9 md:h-10 w-auto object-contain grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all"
+                  />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* "NOS SERVICES" DARK INDIGO SECTION WITH OVERHANGING 6-CARD GRID (Screenshots 4 & 5) */}
+      <section id="services" className="relative bg-[#201c45] text-white pt-24 pb-40 md:pb-48 px-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Centered Header */}
+          <div className="text-center max-w-3xl mx-auto space-y-5 mb-16">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#d8ecff] text-[#2f80ed] text-[11px] font-bold uppercase tracking-[0.14em]">
+              Nos services
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold tracking-tight">
+              Nous vous offrons le meilleur service.
+            </h2>
+            <p className="text-gray-300/90 text-base md:text-lg leading-relaxed font-light">
+              Nous proposons un accompagnement complet en cybersécurité, Intelligence Artificielle,
+              développement de sites & applications et consultance — conçu pour protéger vos
+              opérations et accélérer votre croissance.
+            </p>
+          </div>
+
+          {/* 3x2 Grid overhanging bottom */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 -mb-64 md:-mb-72 relative z-10">
+            {/* Card 1 : Editorial Office Photo Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5 }}
+              className="relative rounded-2xl overflow-hidden shadow-xl min-h-[280px] md:min-h-[300px]"
+            >
+              <Image
+                src="/services-office.jpg"
+                alt="Équipe conseil et stratégie AVLYTECH"
+                fill
+                className="object-cover"
+              />
+            </motion.div>
+
+            {/* Cards 2 to 6 : Split-Tint White Service Cards */}
+            {serviceCards.map((service, idx) => {
+              const Icon = service.icon
+              return (
+                <motion.div
+                  key={service.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, delay: (idx + 1) * 0.06 }}
+                  className="relative rounded-2xl bg-white text-[#0b0e1a] p-8 shadow-xl shadow-[#201c45]/10 overflow-hidden hover:-translate-y-1 transition-transform"
+                >
+                  {/* Signature subtle left lavender split-tint matching screenshots 4 & 5 */}
+                  <div className="absolute inset-y-0 left-0 w-[38%] bg-[#f5f6ff] pointer-events-none" />
+
+                  <div className="relative z-10 space-y-4">
+                    <div className="text-[#201c45]">
+                      <Icon size={36} strokeWidth={1.5} />
+                    </div>
+                    <h3 className="font-title font-bold text-xl leading-snug text-[#0b0e1a]">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-[#4a5065] leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </motion.div>
               )
             })}
           </div>
         </div>
       </section>
 
-      {/* Bandeau Confiance / Partenaires */}
-      <section className="py-12 border-b border-gray-100 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 mb-6">
-          <p className="text-center text-[11px] uppercase tracking-[0.28em] text-gray-400 font-bold">
-            Exigence éprouvée auprès d’acteurs majeurs & institutionnels
-          </p>
-        </div>
-        <div className="flex">
+      {/* Spacer for the overhanging service cards */}
+      <div className="bg-white h-36 md:h-44" />
+
+      {/* "NOTRE PROCESSUS" SECTION WITH 2x2 PASTEL CHECKERBOARD CARDS (Screenshot 6) */}
+      <section id="processus" className="py-20 md:py-28 px-6 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          {/* Left Copy */}
           <motion.div
-            animate={{ x: '-50%' }}
-            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-            className="flex flex-nowrap gap-20 items-center px-10"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 space-y-5"
           >
-            {[...trustLogos, ...trustLogos, ...trustLogos, ...trustLogos].map((logo, index) => (
-              <div
-                key={`${logo.alt}-${index}`}
-                className="flex-shrink-0 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={150}
-                  height={64}
-                  className="h-11 md:h-14 w-auto object-contain"
-                />
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Deep-Dive Sections */}
-      <CybersecuritySection />
-      <AiSection />
-      <DevelopmentSection />
-      <ConsultingSection />
-
-      {/* L'Agence & Fondateurs */}
-      <section id="agence" className="py-24 md:py-36 bg-[#f7f9fb] px-6 border-t border-gray-200/70">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          <div className="lg:col-span-6 space-y-8">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#1a5b6e]">
-              L’Agence & Direction
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#d8ecff] text-[#2f80ed] text-[11px] font-bold uppercase tracking-[0.14em]">
+              Processus
             </span>
-            <h2 className="text-4xl md:text-6xl font-title font-black tracking-tight uppercase leading-[1.02]">
-              L’expertise portée par <br />
-              <span className="text-[#1a5b6e]">David Able</span>{' '}
-              <span className="text-gray-300">&</span> <br />
-              <span className="text-[#e67e22]">Ibrahim Karamoko</span>
+
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold tracking-tight leading-[1.08] text-[#0b0e1a]">
+              Notre processus d’accompagnement
             </h2>
-            <p className="text-xl text-gray-600 font-light italic border-l-4 border-[#070b10] pl-6">
-              Direction bicéphale alliant stratégie CEO et innovation CTO.
-            </p>
-            <p className="text-base text-gray-600 font-light leading-relaxed max-w-xl">
-              Basée à Paris, AVLYTECH réunit vision business et excellence d’ingénierie. Notre
-              ambition : rendre accessibles aux dirigeants les standards les plus exigeants de la
-              cybersécurité, de l’Intelligence Artificielle et du développement produit — avec un
-              interlocuteur unique, engagé sur vos résultats.
-            </p>
-          </div>
 
-          <div className="lg:col-span-6 grid grid-cols-2 gap-5 md:gap-7">
-            <div className="space-y-4">
-              <div className="aspect-[3/4] relative overflow-hidden bg-white shadow-xl rounded-2xl border border-gray-200/60">
-                <Image
-                  src="/DAVIDABLE.jpeg"
-                  alt="David ABLE"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="font-title font-black text-sm md:text-lg uppercase text-[#0a0f14]">
-                  David ABLE
-                </p>
-                <p className="text-[#1a5b6e] text-[10px] md:text-xs font-bold uppercase tracking-[0.18em]">
-                  CEO & Stratégie
-                </p>
-              </div>
-            </div>
+            <p className="text-[#4a5065] text-base md:text-lg leading-relaxed">
+              Notre méthode est conçue pour garantir l’organisation, la transparence et
+              l’efficacité de vos initiatives — cybersécurité, IA, développement ou consultance —
+              du premier échange jusqu’à la mise en production.
+            </p>
+          </motion.div>
 
-            <div className="space-y-4 mt-8 md:mt-12">
-              <div className="aspect-[3/4] relative overflow-hidden bg-white shadow-xl rounded-2xl border border-gray-200/60">
-                <Image
-                  src="/IbKARAMOKO.jpg"
-                  alt="Ibrahim KARAMOKO"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="font-title font-black text-sm md:text-lg uppercase text-[#0a0f14]">
-                  Ibrahim KARAMOKO
-                </p>
-                <p className="text-[#e67e22] text-[10px] md:text-xs font-bold uppercase tracking-[0.18em]">
-                  CTO & Innovation
-                </p>
-              </div>
+          {/* Right 2x2 Pastel Cards with Dashed Connector Circle */}
+          <div className="lg:col-span-7 relative">
+            {/* Dashed circular connector behind cards */}
+            <div className="hidden sm:block absolute inset-12 rounded-full border border-dashed border-[#25204d]/35 pointer-events-none" />
+
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {processSteps.map((step, idx) => {
+                const Icon = step.icon
+                return (
+                  <motion.div
+                    key={step.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.45, delay: idx * 0.08 }}
+                    className={`${step.bg} rounded-2xl p-8 text-center flex flex-col items-center justify-center space-y-3.5 min-h-[230px] shadow-sm`}
+                  >
+                    <Icon size={34} strokeWidth={1.5} className="text-[#0b0e1a]" />
+                    <h3 className="font-title font-bold text-xl text-[#0b0e1a]">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm text-[#4a5065] leading-relaxed max-w-[240px]">
+                      {step.description}
+                    </p>
+                  </motion.div>
+                )
+              })}
             </div>
           </div>
         </div>

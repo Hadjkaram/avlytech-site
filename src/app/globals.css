@@ -2,16 +2,19 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0f14;
+  --foreground: #0b0e1a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-avly-dark: #070b10;
-  --color-avly-blue: #1a5b6e;
-  --color-avly-orange: #e67e22;
-  --color-avly-purple: #4a148c;
+  --color-brand-navy: #25204d;
+  --color-brand-navy-deep: #13112b;
+  --color-brand-blue: #2f80ed;
+  --color-brand-sky: #d8ecff;
+  --color-brand-peach: #fde2cf;
+  --color-brand-peach-strong: #f8c6a6;
+  --color-brand-lavender: #ece9fe;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
@@ -26,18 +29,4 @@ body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-.bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(10, 15, 20, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 15, 20, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
