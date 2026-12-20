@@ -1,62 +1,69 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
 import AvlytechLogo3D from '@/components/AvlytechLogo3D'
 
-const quickLinks = [
-  { label: 'Accueil', href: '#accueil' },
+const expertiseLinks = [
+  { label: 'Cybersécurité', href: '#domaines' },
+  { label: 'Intelligence artificielle', href: '#domaines' },
+  { label: 'IA générative', href: '#domaines' },
+  { label: 'IA agentique & orchestration', href: '#domaines' },
+  { label: 'IA conversationnelle & vocale', href: '#domaines' },
+  { label: 'Développement digital', href: '#domaines' },
+  { label: 'Conseil & formation', href: '#domaines' },
+]
+
+const methodologyLinks = [
+  { label: '01 — Diagnose', href: '#methodologie' },
+  { label: '02 — Strategize', href: '#methodologie' },
+  { label: '03 — Design', href: '#methodologie' },
+  { label: '04 — Build', href: '#methodologie' },
+  { label: '05 — Deploy', href: '#methodologie' },
+  { label: '06 — Optimize', href: '#methodologie' },
+]
+
+const cabinetLinks = [
   { label: 'À propos', href: '#apropos' },
-  { label: 'Services & Expertises', href: '#services' },
-  { label: 'Processus', href: '#processus' },
+  { label: 'Expertises', href: '#expertises' },
+  { label: "Domaines d'intervention", href: '#domaines' },
+  { label: 'Méthodologie', href: '#methodologie' },
   { label: 'Contact', href: '#contact' },
-  { label: 'Politique de confidentialité', href: '#contact' },
-  { label: "Conditions d'utilisation", href: '#contact' },
 ]
 
 export default function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
-
-  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!newsletterEmail.trim()) return
-    setSubscribed(true)
-    setNewsletterEmail('')
-  }
-
   return (
-    <footer className="bg-[#13112b] text-white pt-20 pb-10 px-6">
+    <footer className="bg-[#0d0e11] text-white pt-20 pb-0 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16">
-          {/* Left Column */}
-          <div className="md:col-span-5 bg-[#1b183d] rounded-lg p-8 border border-white/10 space-y-6">
-            <div className="flex items-center">
-              <AvlytechLogo3D variant="dark" className="w-24 h-24" />
-            </div>
-
-            <div className="border-t border-white/10" />
-
-            <p className="text-sm text-gray-300 leading-relaxed font-light">
-              Nous accompagnons les entreprises en cybersécurité, intelligence artificielle,
-              IA générative et agentique, développement digital, conseil et formation.
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
+          {/* Brand Column */}
+          <div className="md:col-span-4 space-y-6">
+            <AvlytechLogo3D variant="dark" className="w-24 h-24" />
+            <p className="font-title font-bold text-xl leading-snug text-white max-w-xs">
+              Cyber, AI &amp; Digital Transformation Partner.
             </p>
-
-            <div className="text-xs text-gray-400 space-y-1 pt-1">
+            <div className="space-y-2 text-sm text-[#8a8d96] pt-2">
               <p>Paris, France</p>
-              <p>contact@avlytech.fr — +33 6 58 58 48 43</p>
+              <p>
+                <a href="mailto:contact@avlytech.fr" className="hover:text-white transition-colors">
+                  contact@avlytech.fr
+                </a>
+              </p>
+              <p>
+                <a href="tel:+33658584843" className="hover:text-white transition-colors">
+                  +33 6 58 58 48 43
+                </a>
+              </p>
             </div>
           </div>
 
-          {/* Middle Column : Liens rapides */}
-          <div className="md:col-span-3 space-y-5 md:pt-2">
-            <h4 className="font-title font-bold text-lg text-white">Liens rapides</h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
+          {/* Expertises Column */}
+          <div className="md:col-span-3 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+              Expertises
+            </h4>
+            <ul className="space-y-2.5 text-sm text-[#c8cad0]">
+              {expertiseLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-300 hover:text-white transition-colors"
-                  >
+                  <a href={link.href} className="hover:text-white transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -64,42 +71,67 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Right Column : Newsletter */}
-          <div className="md:col-span-4 space-y-5 md:pt-2">
-            <h4 className="font-title font-bold text-lg text-white">Newsletter</h4>
-            <form onSubmit={handleSubscribe} className="space-y-3">
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Votre adresse e-mail ici"
-                className="w-full bg-white text-[#0b0e1a] placeholder:text-gray-400 px-4 py-3.5 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#2f80ed]"
-              />
-              <button
-                type="submit"
-                className="w-full bg-[#102657] hover:bg-[#2f80ed] text-white font-semibold text-sm py-3.5 rounded-md transition-colors cursor-pointer"
-              >
-                S’abonner
-              </button>
-            </form>
-            {subscribed ? (
-              <p className="text-xs text-[#66b2ff] font-medium">
-                Merci, vous êtes inscrit à nos actualités.
-              </p>
-            ) : (
-              <p className="text-sm text-gray-400 font-light">
-                Recevez nos dernières actualités Cybersécurité, IA et Digital.
-              </p>
-            )}
+          {/* Méthodologie Column */}
+          <div className="md:col-span-3 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+              Méthodologie
+            </h4>
+            <ul className="space-y-2.5 text-sm text-[#c8cad0]">
+              {methodologyLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hover:text-white transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Cabinet Column */}
+          <div className="md:col-span-2 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+              Cabinet
+            </h4>
+            <ul className="space-y-2.5 text-sm text-[#c8cad0]">
+              {cabinetLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hover:text-white transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
-          <p>AVLYTECH DIGITAL AGENCY</p>
-          <p>Droits d’auteur © 2026 Tous droits réservés.</p>
+        {/* Legal Strip */}
+        <div className="py-7 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#6b6e78]">
+          <p>© 2026 AVLYTECH. Tous droits réservés.</p>
+          <div className="flex flex-wrap gap-6">
+            <a href="https://wa.me/33658584843" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+              WhatsApp
+            </a>
+            <a href="#contact" className="hover:text-white transition-colors">
+              Mentions légales
+            </a>
+            <a href="#contact" className="hover:text-white transition-colors">
+              Politique de confidentialité
+            </a>
+          </div>
         </div>
+      </div>
+
+      {/* Signature Oversized Outlined Ghost Wordmark (matching reference screenshot 5) */}
+      <div className="w-full overflow-hidden select-none pointer-events-none pt-4 -mb-6 sm:-mb-10">
+        <p
+          aria-hidden="true"
+          className="font-title font-black uppercase text-center leading-[0.82] tracking-[-0.04em] text-[18vw] whitespace-nowrap text-transparent"
+          style={{
+            WebkitTextStroke: '1px rgba(255, 255, 255, 0.08)',
+          }}
+        >
+          AVLYTECH
+        </p>
       </div>
     </footer>
   )

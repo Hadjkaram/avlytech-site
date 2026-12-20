@@ -42,53 +42,56 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-[#f6f8ff] text-[#0b0e1a] px-6 border-t border-[#25204d]/10">
+    <section id="contact" className="py-24 md:py-32 bg-[#f7f6f3] text-[#111216] px-6 border-t border-black/10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
         {/* Left Info Column */}
         <div className="lg:col-span-5 space-y-8">
           <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2f80ed]">
-              Contact
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold tracking-tight leading-[1.08] text-[#0b0e1a]">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-[2px] bg-[#e11d38]" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b6e78]">
+                Contact
+              </p>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-title font-extrabold tracking-[-0.03em] leading-[1.04] text-[#111216]">
               Parlons de votre prochain projet.
             </h2>
-            <p className="text-[#4a5065] text-base leading-relaxed">
+            <p className="text-[#565963] text-base leading-relaxed">
               Cybersécurité, intelligence artificielle, développement digital ou conseil :
-              échangez directement avec notre équipe à Paris.
+              échangez directement avec nos consultants à Paris.
             </p>
           </div>
 
-          <div className="divide-y divide-[#25204d]/10 border-y border-[#25204d]/10">
+          <div className="divide-y divide-black/10 border-y border-black/10">
             <div className="py-4 flex justify-between items-baseline gap-4">
-              <span className="text-xs uppercase tracking-wider text-[#4a5065] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#6b6e78] font-semibold">
                 Email
               </span>
               <a
                 href="mailto:contact@avlytech.fr"
-                className="font-semibold text-sm md:text-base text-[#0b0e1a] hover:text-[#2f80ed] transition"
+                className="font-semibold text-sm md:text-base text-[#111216] hover:text-[#e11d38] transition-colors"
               >
                 contact@avlytech.fr
               </a>
             </div>
 
             <div className="py-4 flex justify-between items-baseline gap-4">
-              <span className="text-xs uppercase tracking-wider text-[#4a5065] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#6b6e78] font-semibold">
                 Téléphone
               </span>
               <a
                 href="tel:+33658584843"
-                className="font-semibold text-sm md:text-base text-[#0b0e1a] hover:text-[#2f80ed] transition"
+                className="font-semibold text-sm md:text-base text-[#111216] hover:text-[#e11d38] transition-colors"
               >
                 +33 6 58 58 48 43
               </a>
             </div>
 
             <div className="py-4 flex justify-between items-baseline gap-4">
-              <span className="text-xs uppercase tracking-wider text-[#4a5065] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#6b6e78] font-semibold">
                 Bureaux
               </span>
-              <span className="font-semibold text-sm md:text-base text-[#0b0e1a]">
+              <span className="font-semibold text-sm md:text-base text-[#111216]">
                 Paris, France
               </span>
             </div>
@@ -99,18 +102,18 @@ export default function Contact() {
               href="https://wa.me/33658584843"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-[#25204d] hover:bg-[#2f80ed] text-white px-7 py-3.5 rounded-md font-title font-semibold text-sm transition-colors"
+              className="inline-block bg-[#141519] hover:bg-[#e11d38] text-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
             >
-              Discuter sur WhatsApp
+              Discuter sur WhatsApp →
             </a>
           </div>
         </div>
 
         {/* Right Form Column */}
-        <div className="lg:col-span-7 bg-white rounded-lg p-8 sm:p-10 border border-[#25204d]/10">
+        <div className="lg:col-span-7 bg-white p-8 sm:p-10 border border-black/10">
           <form onSubmit={handleSubmit} className="space-y-6">
             <fieldset className="space-y-3">
-              <legend className="text-xs font-bold uppercase tracking-wider text-[#4a5065]">
+              <legend className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6b6e78]">
                 Domaine d&apos;intervention souhaité
               </legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-1">
@@ -119,15 +122,15 @@ export default function Contact() {
                   return (
                     <label
                       key={domain}
-                      className="flex items-center gap-2.5 text-sm text-[#0b0e1a] cursor-pointer select-none"
+                      className="flex items-center gap-2.5 text-sm text-[#111216] cursor-pointer select-none"
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleDomain(domain)}
-                        className="h-4 w-4 accent-[#2f80ed] rounded-sm cursor-pointer"
+                        className="h-4 w-4 accent-[#e11d38] cursor-pointer"
                       />
-                      <span className={checked ? 'font-semibold text-[#0b0e1a]' : 'text-[#4a5065]'}>
+                      <span className={checked ? 'font-semibold text-[#111216]' : 'text-[#565963]'}>
                         {domain}
                       </span>
                     </label>
@@ -140,7 +143,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-semibold text-[#4a5065] mb-2"
+                  className="block text-xs font-semibold text-[#565963] mb-2"
                 >
                   Votre Nom
                 </label>
@@ -151,14 +154,14 @@ export default function Contact() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex. Jean Dupont"
-                  className="w-full rounded-md bg-[#f6f8ff] border border-gray-200 px-4 py-3 outline-none focus:border-[#2f80ed] focus:bg-white transition-colors text-sm"
+                  className="w-full bg-[#f7f6f3] border border-black/12 px-4 py-3 outline-none focus:border-[#e11d38] focus:bg-white transition-colors text-sm"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-semibold text-[#4a5065] mb-2"
+                  className="block text-xs font-semibold text-[#565963] mb-2"
                 >
                   Email Professionnel
                 </label>
@@ -169,7 +172,7 @@ export default function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nom@entreprise.com"
-                  className="w-full rounded-md bg-[#f6f8ff] border border-gray-200 px-4 py-3 outline-none focus:border-[#2f80ed] focus:bg-white transition-colors text-sm"
+                  className="w-full bg-[#f7f6f3] border border-black/12 px-4 py-3 outline-none focus:border-[#e11d38] focus:bg-white transition-colors text-sm"
                 />
               </div>
             </div>
@@ -177,7 +180,7 @@ export default function Contact() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-xs font-semibold text-[#4a5065] mb-2"
+                className="block text-xs font-semibold text-[#565963] mb-2"
               >
                 Votre besoin
               </label>
@@ -188,20 +191,20 @@ export default function Contact() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Décrivez vos objectifs, contraintes techniques ou délais envisagés..."
-                className="w-full rounded-md bg-[#f6f8ff] border border-gray-200 px-4 py-3 outline-none focus:border-[#2f80ed] focus:bg-white transition-colors text-sm resize-none"
+                className="w-full bg-[#f7f6f3] border border-black/12 px-4 py-3 outline-none focus:border-[#e11d38] focus:bg-white transition-colors text-sm resize-none"
               />
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <button
                 type="submit"
-                className="bg-[#25204d] hover:bg-[#2f80ed] text-white px-8 py-3.5 rounded-md font-title font-semibold text-sm transition-colors cursor-pointer"
+                className="bg-[#e11d38] hover:bg-[#141519] text-white px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
               >
-                Envoyer le brief
+                Envoyer le brief →
               </button>
 
               {submitted && (
-                <p className="text-xs text-[#2f80ed] font-semibold">
+                <p className="text-xs text-[#e11d38] font-semibold">
                   Votre messagerie s’ouvre avec votre brief pré-rempli.
                 </p>
               )}

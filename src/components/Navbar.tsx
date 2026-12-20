@@ -4,63 +4,75 @@ import { useState } from 'react'
 import AvlytechLogo3D from '@/components/AvlytechLogo3D'
 
 const navLinks = [
-  { label: 'Accueil', href: '#accueil', active: true },
-  { label: 'À propos', href: '#apropos', active: false },
-  { label: 'Services', href: '#services', active: false },
-  { label: 'Processus', href: '#processus', active: false },
-  { label: 'Contact', href: '#contact', active: false },
+  { label: 'Expertise', href: '#expertises' },
+  { label: 'Méthodologie', href: '#methodologie' },
+  { label: 'Domaines', href: '#domaines' },
+  { label: 'À propos', href: '#apropos' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#f6f8ff]/95 backdrop-blur-md border-b border-[#25204d]/10">
-      <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+    <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-black/10">
+      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <a href="#accueil" aria-label="AVLYTECH Accueil" className="inline-flex items-center">
-          <AvlytechLogo3D variant="light" className="w-[74px] h-[74px] md:w-[82px] md:h-[82px]" />
+          <AvlytechLogo3D variant="light" className="w-[66px] h-[66px] md:w-[72px] md:h-[72px]" />
         </a>
 
-        <nav className="hidden md:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-9">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors ${
-                link.active
-                  ? 'text-[#2f80ed]'
-                  : 'text-[#0b0e1a] hover:text-[#2f80ed]'
-              }`}
+              className="text-sm font-medium text-[#111216] hover:text-[#e11d38] transition-colors"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
+        <div className="hidden lg:flex items-center">
+          <a
+            href="#contact"
+            className="bg-[#141519] hover:bg-[#e11d38] text-white px-6 py-3 text-xs font-semibold tracking-wide transition-colors"
+          >
+            Parler à un consultant
+          </a>
+        </div>
+
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
-          className="md:hidden px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#25204d] border border-[#25204d]/15 rounded-md cursor-pointer"
+          className="lg:hidden px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#111216] border border-black/15 cursor-pointer"
         >
           {mobileOpen ? 'Fermer' : 'Menu'}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-6 py-5 space-y-3 shadow-sm">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block py-2 text-sm font-semibold transition-colors ${
-                link.active ? 'text-[#2f80ed]' : 'text-[#0b0e1a] hover:text-[#2f80ed]'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="lg:hidden bg-white border-t border-black/10 px-6 py-6 space-y-4">
+          <div className="flex flex-col space-y-3">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-1.5 text-sm font-semibold text-[#111216] hover:text-[#e11d38] transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <a
+            href="#contact"
+            onClick={() => setMobileOpen(false)}
+            className="block w-full text-center bg-[#141519] hover:bg-[#e11d38] text-white px-6 py-3.5 text-xs font-semibold tracking-wide transition-colors"
+          >
+            Parler à un consultant
+          </a>
         </div>
       )}
     </header>

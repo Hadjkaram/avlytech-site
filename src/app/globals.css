@@ -2,19 +2,15 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0b0e1a;
+  --foreground: #111216;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-navy: #25204d;
-  --color-brand-navy-deep: #13112b;
-  --color-brand-blue: #2f80ed;
-  --color-brand-sky: #d8ecff;
-  --color-brand-peach: #fde2cf;
-  --color-brand-peach-strong: #f8c6a6;
-  --color-brand-lavender: #ece9fe;
+  --color-brand-obsidian: #0d0e11;
+  --color-brand-crimson: #e11d38;
+  --color-brand-paper: #f7f6f3;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
