@@ -7,22 +7,42 @@ const subjects = [
   'Cybersécurité & Audit',
   'Formation IA',
   'Agents IA & IA en Entreprise',
+  'RAG',
+  'Orchestration IA',
+  'Agentique IA',
+  'LLM',
+  'VLM',
+  'MML',
+  'Machine Learning',
+  'Deep Learning',
+  'YOLO',
+  'PyTorch',
   'Site Web & Application',
   'Consultance Globale',
 ]
 
 export default function Contact() {
-  const [selectedSubject, setSelectedSubject] = useState(subjects[0])
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([subjects[0]])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
+  const toggleSubject = (subject: string) => {
+    setSelectedSubjects((prev) => {
+      if (prev.includes(subject)) {
+        return prev.length > 1 ? prev.filter((item) => item !== subject) : prev
+      }
+      return [...prev, subject]
+    })
+  }
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const mailSubject = encodeURIComponent(`[AVLYTECH] ${selectedSubject} — ${name || 'Nouveau brief'}`)
+    const domainsLabel = selectedSubjects.join(', ')
+    const mailSubject = encodeURIComponent(`[AVLYTECH] ${domainsLabel} — ${name || 'Nouveau brief'}`)
     const mailBody = encodeURIComponent(
-      `Nom : ${name}\nEmail : ${email}\nSujet : ${selectedSubject}\n\nMessage :\n${message}`
+      `Nom : ${name}\nEmail : ${email}\nDomaines : ${domainsLabel}\n\nMessage :\n${message}`
     )
     window.location.href = `mailto:contact@avlytech.fr?subject=${mailSubject}&body=${mailBody}`
     setSubmitted(true)
@@ -106,12 +126,12 @@ export default function Contact() {
               </label>
               <div className="flex flex-wrap gap-2">
                 {subjects.map((subject) => {
-                  const active = selectedSubject === subject
+                  const active = selectedSubjects.includes(subject)
                   return (
                     <button
                       key={subject}
                       type="button"
-                      onClick={() => setSelectedSubject(subject)}
+                      onClick={() => toggleSubject(subject)}
                       className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                         active
                           ? 'bg-[#2f80ed] text-white shadow-sm'
