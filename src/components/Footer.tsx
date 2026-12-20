@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, FormEvent } from 'react'
-import Image from 'next/image'
 import { ChevronRight, CheckCircle2 } from 'lucide-react'
+import AvlytechLogo3D from '@/components/AvlytechLogo3D'
 
 const quickLinks = [
   { label: 'Accueil', href: '#accueil' },
@@ -26,28 +26,16 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-[#13112b] text-white pt-20 pb-10 px-6 overflow-hidden">
-      {/* Subtle Decorative Curves matching reference */}
+      {/* Subtle Decorative Curves */}
       <div className="absolute -left-40 bottom-0 w-[600px] h-[300px] rounded-full border border-white/[0.04] pointer-events-none" />
       <div className="absolute right-0 top-10 w-[500px] h-[500px] rounded-full bg-[#2f80ed]/[0.04] blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16">
-          {/* Left Dark Card */}
+          {/* Left Dark Card with Enlarged 3D Logo (No background box, no extra text) */}
           <div className="md:col-span-5 bg-[#1b183d] rounded-2xl p-8 border border-white/[0.05] space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center">
-                <Image
-                  src="/LOGO AVLYTECH.png"
-                  alt="AVLYTECH"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
-              </div>
-              <span className="font-title font-extrabold text-2xl tracking-tight">
-                <span className="text-[#2f80ed]">Avly</span>
-                <span className="text-white">tech</span>
-              </span>
+            <div className="flex items-center">
+              <AvlytechLogo3D variant="dark" className="w-24 h-24" />
             </div>
 
             <div className="border-t border-white/10" />

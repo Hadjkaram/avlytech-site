@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
+import AvlytechLogo3D from '@/components/AvlytechLogo3D'
 
 const navLinks = [
   { label: 'Accueil', href: '#accueil', active: true },
@@ -17,20 +17,9 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-[#f6f8ff]/85 backdrop-blur-lg border-b border-[#25204d]/5">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="#accueil" className="flex items-center gap-3 group">
-          <Image
-            src="/LOGO AVLYTECH.png"
-            alt="AVLYTECH"
-            width={42}
-            height={42}
-            className="object-contain"
-            priority
-          />
-          <span className="font-title font-extrabold text-xl md:text-2xl tracking-tight leading-none">
-            <span className="text-[#2f80ed]">Avly</span>
-            <span className="text-[#0b0e1a]">tech</span>
-          </span>
+      <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+        <a href="#accueil" aria-label="AVLYTECH Accueil" className="inline-flex items-center">
+          <AvlytechLogo3D variant="light" className="w-[74px] h-[74px] md:w-[82px] md:h-[82px]" />
         </a>
 
         <nav className="hidden md:flex items-center gap-9">
