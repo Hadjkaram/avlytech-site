@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
 import AvlytechLogo3D from '@/components/AvlytechLogo3D'
 
 const navLinks = [
@@ -16,7 +15,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#f6f8ff]/85 backdrop-blur-lg border-b border-[#25204d]/5">
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#f6f8ff]/95 backdrop-blur-md border-b border-[#25204d]/10">
       <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
         <a href="#accueil" aria-label="AVLYTECH Accueil" className="inline-flex items-center">
           <AvlytechLogo3D variant="light" className="w-[74px] h-[74px] md:w-[82px] md:h-[82px]" />
@@ -41,15 +40,15 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-          className="md:hidden p-2.5 rounded-xl bg-[#25204d]/5 text-[#25204d] hover:bg-[#25204d]/10 transition"
+          aria-expanded={mobileOpen}
+          className="md:hidden px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#25204d] border border-[#25204d]/15 rounded-md cursor-pointer"
         >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          {mobileOpen ? 'Fermer' : 'Menu'}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-6 py-5 space-y-3 shadow-lg">
+        <div className="md:hidden bg-white border-t border-gray-100 px-6 py-5 space-y-3 shadow-sm">
           {navLinks.map((link) => (
             <a
               key={link.href}

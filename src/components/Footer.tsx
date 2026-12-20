@@ -1,14 +1,14 @@
 'use client'
 
 import { useState, FormEvent } from 'react'
-import { ChevronRight, CheckCircle2 } from 'lucide-react'
 import AvlytechLogo3D from '@/components/AvlytechLogo3D'
 
 const quickLinks = [
   { label: 'Accueil', href: '#accueil' },
   { label: 'À propos', href: '#apropos' },
-  { label: 'Services', href: '#services' },
+  { label: 'Services & Expertises', href: '#services' },
   { label: 'Processus', href: '#processus' },
+  { label: 'Contact', href: '#contact' },
   { label: 'Politique de confidentialité', href: '#contact' },
   { label: "Conditions d'utilisation", href: '#contact' },
 ]
@@ -25,30 +25,25 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-[#13112b] text-white pt-20 pb-10 px-6 overflow-hidden">
-      {/* Subtle Decorative Curves */}
-      <div className="absolute -left-40 bottom-0 w-[600px] h-[300px] rounded-full border border-white/[0.04] pointer-events-none" />
-      <div className="absolute right-0 top-10 w-[500px] h-[500px] rounded-full bg-[#2f80ed]/[0.04] blur-3xl pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto">
+    <footer className="bg-[#13112b] text-white pt-20 pb-10 px-6">
+      <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16">
-          {/* Left Dark Card with Enlarged 3D Logo (No background box, no extra text) */}
-          <div className="md:col-span-5 bg-[#1b183d] rounded-2xl p-8 border border-white/[0.05] space-y-6">
+          {/* Left Column */}
+          <div className="md:col-span-5 bg-[#1b183d] rounded-lg p-8 border border-white/10 space-y-6">
             <div className="flex items-center">
               <AvlytechLogo3D variant="dark" className="w-24 h-24" />
             </div>
 
             <div className="border-t border-white/10" />
 
-            <p className="text-sm text-gray-300/80 leading-relaxed font-light">
-              Nous accompagnons les entreprises en cybersécurité, Intelligence Artificielle
-              (formation, agents IA & IA d’entreprise), développement de sites et applications et
-              consultance technologique.
+            <p className="text-sm text-gray-300 leading-relaxed font-light">
+              Nous accompagnons les entreprises en cybersécurité, intelligence artificielle,
+              IA générative et agentique, développement digital, conseil et formation.
             </p>
 
             <div className="text-xs text-gray-400 space-y-1 pt-1">
               <p>Paris, France</p>
-              <p>contact@avlytech.fr • +33 6 58 58 48 43</p>
+              <p>contact@avlytech.fr — +33 6 58 58 48 43</p>
             </div>
           </div>
 
@@ -60,10 +55,9 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors"
+                    className="text-sm text-gray-300 hover:text-white transition-colors"
                   >
-                    <ChevronRight size={14} className="text-[#2f80ed]" />
-                    <span>{link.label}</span>
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -90,13 +84,12 @@ export default function Footer() {
               </button>
             </form>
             {subscribed ? (
-              <p className="inline-flex items-center gap-2 text-xs text-[#66b2ff] font-medium">
-                <CheckCircle2 size={14} />
-                Merci ! Vous êtes inscrit à nos actualités.
+              <p className="text-xs text-[#66b2ff] font-medium">
+                Merci, vous êtes inscrit à nos actualités.
               </p>
             ) : (
               <p className="text-sm text-gray-400 font-light">
-                Recevez les dernières nouvelles et mises à jour Cybersécurité & IA
+                Recevez nos dernières actualités Cybersécurité, IA et Digital.
               </p>
             )}
           </div>
